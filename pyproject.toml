@@ -1,0 +1,59 @@
+[project]
+name = "auto-pilot-workspace"
+version = "0.0.0"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "autopilot-contracts",
+    "autopilot-engine",
+    "autopilot-client",
+    "autopilot-runner",
+    "autopilot-api",
+    "autopilot-cli",
+]
+
+[dependency-groups]
+dev = ["mypy", "playwright", "pytest", "ruff", "types-PyYAML"]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["packages/*", "apps/api"]
+
+[tool.uv.sources]
+autopilot-contracts = { workspace = true }
+autopilot-engine = { workspace = true }
+autopilot-cli = { workspace = true }
+autopilot-client = { workspace = true }
+autopilot-runner = { workspace = true }
+autopilot-api = { workspace = true }
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+extend-exclude = [".tools", "*.md", "apps/portal"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+plugins = ["pydantic.mypy"]
+files = [
+    "packages/contracts/src",
+    "packages/engine/src",
+    "packages/client/src",
+    "packages/runner/src",
+    "packages/cli/src",
+    "apps/api/src",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["packages", "apps/api/tests"]
+addopts = ["--import-mode=importlib", "--strict-markers"]
+pythonpath = ["apps/api/tests"]
+markers = [
+    "live: calls a real coding CLI and uses subscription quota",
+    "browser: drives the web portal; needs `playwright install chromium`",
+]

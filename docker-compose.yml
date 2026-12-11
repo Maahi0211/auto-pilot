@@ -1,0 +1,23 @@
+# Local development database. Start with scripts/dev-db.sh.
+name: autopilot
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: autopilot
+      POSTGRES_DB: autopilot
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run scripts/dev-db.sh to create .env}
+    ports:
+      # Localhost only.
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "autopilot", "-d", "autopilot"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  pgdata:

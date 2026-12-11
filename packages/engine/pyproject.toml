@@ -1,0 +1,19 @@
+[project]
+name = "autopilot-engine"
+version = "0.1.0"
+description = "Providers and execution machinery for the Auto-Pilot runner"
+requires-python = ">=3.13"
+dependencies = [
+    "autopilot-contracts",
+    "httpx>=0.27",
+    "langgraph>=1.0",
+    "langgraph-checkpoint-sqlite>=3.0",
+    "pyyaml>=6",
+]
+
+[tool.uv.sources]
+autopilot-contracts = { workspace = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

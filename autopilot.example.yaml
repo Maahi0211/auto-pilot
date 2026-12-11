@@ -1,0 +1,50 @@
+# Copy to the root of a connected repository as autopilot.yaml.
+# Auto-Pilot reads it from the base branch. Unknown keys are rejected.
+version: 1
+
+project:
+  name: backend-api
+  repository: organization/backend-api
+  default_branch: main
+
+jira:
+  project_key: PROJ
+
+agents:
+  analysis: claude
+  planning: claude
+  implementation: codex
+  review: claude
+  repair: codex
+
+execution:
+  timeout_minutes: 30
+  max_retries: 3
+  max_parallel_tasks: 1
+
+validation:
+  image: node:lts
+  # Installs dependencies, with network access, from the base branch only.
+  setup:
+    - npm ci
+  commands:
+    - npm run lint
+    - npm test
+    - npm run build
+
+pull_request:
+  draft: true
+  require_human_merge: true
+  branch_prefix: autopilot/
+
+security:
+  protected_paths:
+    - src/auth/**
+    - src/payments/**
+    - database/migrations/**
+    - .github/workflows/**
+
+automation:
+  enabled: false
+  minimum_eligibility_score: 85
+  max_tasks_per_day: 5

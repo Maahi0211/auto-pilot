@@ -1,0 +1,25 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# tooling and environments
+.tools/
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+dist/
+build/
+
+# local state
+.claude/settings.local.json
+.obsidian/
+docs/.obsidian/
+.DS_Store
+.next/
+next-env.d.ts
+*.tsbuildinfo
