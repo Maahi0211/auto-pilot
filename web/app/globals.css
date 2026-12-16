@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+/* Apple-like palette: light by default, dark when the system is dark. */
+@theme {
+  --color-canvas: #f5f5f7;
+  --color-ink: #1d1d1f;
+  --color-muted: #6e6e73;
+  --color-line: rgb(0 0 0 / 0.08);
+  --color-glass: rgb(255 255 255 / 0.72);
+  --color-accent: #0071e3;
+  --color-good: #1f9d55;
+  --color-bad: #e0352b;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "SF Mono", ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-canvas: #0b0b0d;
+    --color-ink: #f5f5f7;
+    --color-muted: #98989d;
+    --color-line: rgb(255 255 255 / 0.1);
+    --color-glass: rgb(28 28 30 / 0.72);
+    --color-accent: #2997ff;
+  }
+}
+
+html,
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-image:
+    radial-gradient(60rem 40rem at 15% -10%, rgb(0 113 227 / 0.10), transparent 60%),
+    radial-gradient(50rem 35rem at 100% 0%, rgb(175 82 222 / 0.08), transparent 60%);
+  background-attachment: fixed;
+}
+
+.glass {
+  background: var(--color-glass);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  border: 1px solid var(--color-line);
+}
+
+.field {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-line);
+  background: rgb(127 127 127 / 0.06);
+  padding: 0.6rem 0.8rem;
+  font-size: 0.875rem;
+  outline: none;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+.field:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 4px rgb(0 113 227 / 0.15);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(127 127 127 / 0.25);
+  border-radius: 8px;
+}
+
+/* Floating surfaces over content (dock, sheets) need more body than the sidebar. */
+.glass-strong {
+  background: color-mix(in srgb, var(--color-canvas) 86%, transparent);
+  backdrop-filter: saturate(180%) blur(30px);
+  -webkit-backdrop-filter: saturate(180%) blur(30px);
+  border: 1px solid var(--color-line);
+}
